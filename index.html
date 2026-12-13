@@ -1,0 +1,181 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, user-scalable=no">
+  <meta name="theme-color" content="#10161c">
+  <title>Astra 2009 • Interlagos</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='10' fill='%230f171c'/%3E%3Cpath d='M6 50 23 14h10L16 50zm15 0 17-36H49L32 50z' fill='%23ffdb25'/%3E%3Cpath d='m37 50 17-36h7L44 50z' fill='%2300ba7c'/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="./build/game.css">
+</head>
+<body>
+  <svg xmlns="http://www.w3.org/2000/svg" class="sprites" aria-hidden="true">
+    <symbol id="i-pause" viewBox="0 0 24 24"><path fill="currentColor" stroke="none" d="M5 4h5v16H5zm9 0h5v16h-5z"/></symbol>
+    <symbol id="i-play" viewBox="0 0 24 24"><path fill="currentColor" stroke="none" d="M6 3v18l15-9z"/></symbol>
+    <symbol id="i-sound" viewBox="0 0 24 24"><path d="M3 9v6h4l5 4V5L7 9H3zM16 8a6 6 0 0 1 0 8m3-11a10 10 0 0 1 0 14"/></symbol>
+    <symbol id="i-mute" viewBox="0 0 24 24"><path d="M3 9v6h4l5 4V5L7 9H3zM16 9l6 6M22 9l-6 6"/></symbol>
+    <symbol id="i-camera" viewBox="0 0 24 24"><path d="M3 6.5h4L9 4h6l2 2.5h4a1 1 0 0 1 1 1V19a1 1 0 0 1-1 1H3a1 1 0 0 1-1-1V7.5a1 1 0 0 1 1-1Z"/><circle cx="12" cy="13" r="4.1"/></symbol>
+    <symbol id="i-expand" viewBox="0 0 24 24"><path d="M3 9V4h5m8 0h5v5m0 6v5h-5m-8 0H3v-5"/></symbol>
+    <symbol id="i-shrink" viewBox="0 0 24 24"><path d="M8 4v5H3m18 0h-5V4m0 16v-5h5M3 15h5v5"/></symbol>
+    <symbol id="i-reset" viewBox="0 0 24 24"><path d="M3.5 4.5v6h6M4 10a8.3 8.3 0 1 1 1.3 7"/></symbol>
+    <symbol id="i-close" viewBox="0 0 24 24"><path d="M5 5l14 14M19 5 5 19"/></symbol>
+    <symbol id="i-flag" viewBox="0 0 24 24"><path fill="currentColor" stroke="none" fill-rule="evenodd" d="M3 2h2v20H3zM6 3h16v12H6zM6 3h4v4H6zm8 0h4v4h-4zm-4 4h4v4h-4zm8 0h4v4h-4zM6 11h4v4H6zm8 0h4v4h-4z"/></symbol>
+    <symbol id="i-cup" viewBox="0 0 24 24"><path d="M6 3h12v6.5a6 6 0 0 1-12 0zM6 5H2v2a5 5 0 0 0 4 5m12-7h4v2a5 5 0 0 1-4 5m-6 4v5m-4 0h8"/></symbol>
+    <symbol id="i-keyboard" viewBox="0 0 24 24"><rect x="1.5" y="5" width="21" height="14" rx="2"/><path d="M5 9h.1M8.5 9h.1M12 9h.1M15.5 9h.1M19 9h.1M5 12h.1M8.5 12h.1M12 12h.1M15.5 12h.1M19 12h.1M8 15.5h8"/></symbol>
+    <symbol id="i-arrow" viewBox="0 0 24 24"><path d="M14 5l-7 7 7 7" stroke-width="3"/></symbol>
+    <symbol id="i-gas" viewBox="0 0 24 24"><path d="M6 3h12v18H6zM10 7v10m4-10v10"/></symbol>
+    <symbol id="i-light" viewBox="0 0 24 24"><path d="M12 5q10 0 10 7t-10 7Q8 12 12 5ZM7 6l-5 2m5 3-5 2m5 3-5 2"/></symbol>
+    <symbol id="i-orbit" viewBox="0 0 24 24"><path d="M5 7.6C3.2 8.5 2 9.9 2 11.5 2 14.5 6.5 17 12 17s10-2.5 10-5.5c0-2-1.9-3.8-4.8-4.8M9 14l3 3-3 3"/><circle cx="12" cy="8" r="3.6"/></symbol>
+    <symbol id="i-brake" viewBox="0 0 24 24"><path d="M7 5h10l3 14H4zM8 10h8m-9 4h10"/></symbol>
+    <symbol id="i-brazil" viewBox="0 0 30 21"><rect fill="#06995c" width="30" height="21" rx="1.5"/><path fill="#ffdd14" d="m2.3 10.5 12.7-8 12.7 8-12.7 8Z"/><circle cx="15" cy="10.5" r="5.1" fill="#113683"/><path fill="none" stroke="#fff" stroke-width=".9" d="M10.2 9.2q5-.8 9.5 3"/></symbol>
+  </svg>
+
+  <main id="game" aria-label="Treino livre em Interlagos">
+    <canvas id="view" aria-label="Simulador 3D do Chevrolet Astra 2009"></canvas>
+    <div id="hud" hidden>
+      <div class="vignette"></div>
+      <section id="timing" aria-label="Cronômetro">
+        <div class="session"><svg class="icon"><use href="#i-flag"/></svg><span>Volta <b id="lap">01</b></span><i></i><span id="session-type">Treino livre</span></div>
+        <div class="time" id="current"><span>00:00</span><span>.000</span></div>
+        <div class="best"><svg class="icon"><use href="#i-cup"/></svg><span>Melhor</span><b id="best">--:--.---</b></div>
+      </section>
+
+      <nav id="actions" aria-label="Comandos">
+        <button id="lights" class="tool" aria-label="Alternar faróis" data-tip="Faróis · H"><svg class="icon"><use href="#i-light"/></svg></button>
+        <button id="camera" class="tool" aria-label="Trocar câmera" data-tip="Câmera · C"><svg class="icon"><use href="#i-camera"/></svg></button>
+        <button id="sound" class="tool" aria-label="Ativar som" data-tip="Ativar som · M"><svg class="icon"><use href="#i-mute"/></svg></button>
+        <button id="fullscreen" class="tool" aria-label="Tela cheia" data-tip="Tela cheia · F"><svg class="icon"><use href="#i-expand"/></svg></button>
+        <button id="pause" class="tool" aria-label="Pausar" data-tip="Pausar · Esc"><svg class="icon"><use href="#i-pause"/></svg></button>
+      </nav>
+
+      <section id="location" aria-label="Mapa do circuito">
+        <svg id="minimap" viewBox="-12 -12 244 164" aria-label="Sua posição em Interlagos"></svg>
+        <div class="location-title"><svg class="brazil"><use href="#i-brazil"/></svg>Interlagos</div>
+        <div id="section">Reta dos Boxes</div>
+      </section>
+
+      <section id="cluster" aria-label="Instrumentos">
+        <svg id="tachometer" viewBox="0 0 280 248" aria-hidden="true"></svg>
+        <div class="gear"><span id="gear">1</span></div>
+        <div id="blinkers" aria-hidden="true"><span hidden>⬅</span><span hidden>➡</span></div>
+        <div class="speed"><span id="speed">0</span><small>km/h</small></div>
+        <div class="revlabel">RPM <span>× 1000</span></div>
+        <div class="pedals" aria-hidden="true"><i><b id="braking"></b></i><i><b id="power"></b></i></div>
+      </section>
+      <div id="notice" hidden role="status"></div>
+      <div id="wrong-way" hidden>Sentido contrário</div>
+      <div id="tip" hidden role="status"></div>
+      <div id="shortcuts">
+        <div class="key-group"><kbd>W</kbd><kbd>A</kbd><kbd>S</kbd><kbd>D</kbd><span>Dirigir</span></div>
+        <div class="key-group hand"><kbd>Espaço</kbd><span>Freio de mão</span></div>
+        <div class="key-group"><kbd>C</kbd><span>Câmera</span></div>
+        <div class="key-group"><kbd>R</kbd><span>Reposicionar</span></div>
+      </div>
+      <div id="touch" aria-label="Controles de toque">
+        <div>
+          <button data-hold="left" aria-label="Virar à esquerda"><svg class="icon"><use href="#i-arrow"/></svg></button>
+          <button data-hold="right" aria-label="Virar à direita"><svg class="icon flipped"><use href="#i-arrow"/></svg></button>
+        </div>
+        <div>
+          <button data-hold="handbrake" class="handbrake" aria-label="Freio de mão">Ⓟ</button>
+          <button data-hold="brake" class="brake" aria-label="Frear e engatar ré"><svg class="icon"><use href="#i-brake"/></svg></button>
+          <button data-hold="gas" class="gas" aria-label="Acelerar"><svg class="icon"><use href="#i-gas"/></svg></button>
+        </div>
+        <div id="touch-shift" hidden><button data-shift="-1" aria-label="Reduzir marcha">−</button><button data-shift="1" aria-label="Subir marcha">+</button></div>
+        <button class="tool" id="touch-reset" aria-label="Reposicionar"><svg class="icon"><use href="#i-reset"/></svg></button>
+      </div>
+    </div>
+
+    <div id="paused" hidden>
+      <div id="orbit-area" aria-hidden="true"></div>
+      <div class="car-title">
+        <span>Chevrolet</span>
+        <h2>Astra <i>2.0</i></h2>
+        <div>2009&nbsp; / &nbsp;127 cv&nbsp; / &nbsp;Tração dianteira</div>
+      </div>
+      <section id="inspection" role="dialog" aria-modal="true" aria-label="Explorar o Astra" hidden>
+        <button id="studio-back" class="studio-button" aria-label="Voltar"><svg class="icon"><use href="#i-arrow"/></svg><span>Voltar</span></button>
+        <div class="studio-group views" role="group" aria-label="Vistas do Astra">
+          <button data-part="car"><span>Astra </span>360°</button>
+          <button data-part="bonnet">Capô</button>
+          <button data-part="bumper">Para-choque</button>
+          <button data-part="head">Farol</button>
+          <button data-part="tail">Lanterna</button>
+        </div>
+        <div class="studio-group zoom">
+          <button id="zoom-in" aria-label="Aproximar">+</button>
+          <button id="studio-reset" aria-label="Restaurar câmera"><svg class="icon"><use href="#i-reset"/></svg></button>
+          <button id="zoom-out" aria-label="Afastar">−</button>
+        </div>
+        <div id="studio-bottom">
+          <div id="studio-paints" class="studio-group"></div>
+          <div class="studio-group light-test">
+            <select id="lamp-mode" aria-label="Faróis"><option value="0">Luzes apagadas</option><option value="1">Lanternas</option><option value="2">Farol baixo</option><option value="3">Farol alto</option></select>
+            <button data-light="brake">Freio</button>
+            <button data-light="reverse">Ré</button>
+            <button data-light="hazard">Pisca-alerta</button>
+            <button data-light="fog">Neblina</button>
+          </div>
+        </div>
+      </section>
+      <section id="drawer" class="drawer" role="dialog" aria-modal="true" aria-label="Pausa e ajustes">
+        <header><span class="overline"><svg class="brazil"><use href="#i-brazil"/></svg> Interlagos &nbsp; / &nbsp; Treino livre</span><button id="close" class="tool" aria-label="Fechar"><svg class="icon"><use href="#i-close"/></svg></button></header>
+        <div id="settings">
+          <h1>Pausa</h1>
+          <div class="menu-actions">
+            <button id="resume" class="primary"><svg class="icon"><use href="#i-play"/></svg>Continuar</button>
+            <button id="restart"><svg class="icon"><use href="#i-reset"/></svg>Reiniciar treino</button>
+          </div>
+          <button id="view-model" class="menu-link"><svg class="icon"><use href="#i-orbit"/></svg>Ver Astra em 360°<svg class="icon flipped"><use href="#i-arrow"/></svg></button>
+          <div id="paint-place" class="row"><span>Cor do Astra</span><div id="paints" role="group" aria-label="Pintura"></div></div>
+          <label class="row"><span>Câmbio</span><select id="transmission"><option value="auto">Automático</option><option value="manual">Manual</option></select></label>
+          <label class="row"><span>Qualidade gráfica</span><select id="quality"><option value="auto">Adaptável</option><option value="low">Leve</option><option value="high">Alta</option></select></label>
+          <label class="row"><span>Traçado ideal</span><input type="checkbox" id="line"></label>
+          <label class="row"><span>Fantasma da melhor volta</span><input type="checkbox" id="ghost"></label>
+          <label class="row"><span>Volume</span><input id="volume" type="range" min="0" max="100" step="1" aria-label="Volume do jogo"></label>
+          <button id="show-controls" class="menu-link"><svg class="icon"><use href="#i-keyboard"/></svg>Controles<svg class="icon flipped"><use href="#i-arrow"/></svg></button>
+          <button id="show-times" class="menu-link"><svg class="icon"><use href="#i-cup"/></svg>Tempos da sessão<svg class="icon flipped"><use href="#i-arrow"/></svg></button>
+        </div>
+        <div id="controls" hidden>
+          <h1>Controles</h1>
+          <div class="shortlist">
+            <div class="row">Acelerar <span><kbd>W</kbd> <kbd>↑</kbd></span></div>
+            <div class="row">Frear e segurar para ré <span><kbd>S</kbd> <kbd>↓</kbd></span></div>
+            <div class="row">Virar <span><kbd>A</kbd> <kbd>D</kbd> &nbsp;<kbd>←</kbd> <kbd>→</kbd></span></div>
+            <div class="row">Freio de mão <kbd>Espaço</kbd></div>
+            <div class="row">Reduzir e subir marcha <span><kbd>Q</kbd> <kbd>E</kbd></span></div>
+            <div class="row">Câmera e vista traseira <span><kbd>C</kbd> <kbd>V</kbd></span></div>
+            <div class="row">Reposicionar <kbd>R</kbd></div>
+            <div class="row">Traçado ideal <kbd>L</kbd></div>
+            <div class="row">Lanternas e faróis <kbd>H</kbd></div>
+            <div class="row">Setas esquerda e direita <span><kbd>Z</kbd> <kbd>X</kbd></span></div>
+            <div class="row">Pisca-alerta e neblina traseira <span><kbd>B</kbd> <kbd>N</kbd></span></div>
+            <div class="row">Som e tela cheia <span><kbd>M</kbd> <kbd>F</kbd></span></div>
+            <div class="row">Pausar e continuar <kbd>Esc</kbd></div>
+          </div>
+          <p>Use Q e E no câmbio manual. Arraste a câmera externa para olhar ao redor. No controle, use o analógico esquerdo, os gatilhos e o botão A para o freio de mão.</p>
+          <p>O traçado ideal indica quando acelerar em verde, aliviar em amarelo e frear em vermelho.</p>
+          <p>Na visão 360°, arraste para girar. Use a roda do mouse, a pinça ou os botões de zoom para aproximar. Freio e ré nessa tela servem para testar as lâmpadas.</p>
+          <button data-back class="menu-link"><svg class="icon"><use href="#i-arrow"/></svg>Voltar</button>
+        </div>
+        <div id="times" hidden>
+          <h1>Tempos</h1>
+          <div class="row">Melhor volta <strong id="personal">--:--.---</strong></div>
+          <div id="records"></div>
+          <p>As oito voltas mais recentes aparecem aqui. Sair da pista com as quatro rodas ou reposicionar o carro invalida a volta.</p>
+          <button data-back class="menu-link"><svg class="icon"><use href="#i-arrow"/></svg>Voltar</button>
+        </div>
+      </section>
+    </div>
+
+    <div id="loading" role="status">
+      <div><div class="overline"><svg class="brazil"><use href="#i-brazil"/></svg>São Paulo &nbsp; / &nbsp; Brasil</div>
+      <h1>Interlagos</h1>
+      <div id="load-line"></div>
+      <p id="load-text">Preparando o Astra 2009…</p><button id="retry" hidden>Recarregar</button></div>
+    </div>
+    <noscript>Ative o JavaScript para dirigir o Astra.</noscript>
+  </main>
+  <script src="./build/game.js"></script>
+</body>
+</html>
