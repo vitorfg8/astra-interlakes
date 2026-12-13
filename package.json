@@ -2,6 +2,7 @@
   "name": "astra-interlagos",
   "version": "1.0.0",
   "private": true,
+  "license": "MIT",
   "type": "module",
   "description": "Simulador de volta rápida em Interlagos com o Astra hatch 2009.",
   "scripts": {

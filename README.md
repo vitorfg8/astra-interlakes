@@ -56,6 +56,8 @@ O servidor local usa `http://127.0.0.1:5173` por padrão. O Three.js renderiza a
 
 ## Referências e licenças
 
+O código original do projeto é distribuído sob a [licença MIT](LICENSE). Os recursos de terceiros seguem suas respectivas licenças.
+
 - Referências do modelo e das luzes. [Fotos do Astra 2009](https://planetcars.com.br/astra-advantage-2009-impressiona-com-4-mil-km-rodados/), [manual Chevrolet](https://www.chevrolet.com.br/content/dam/chevrolet/south-america/brazil/portuguese/index/services/owner-manuals/05-pdf/astra/manual-astra-2009.pdf#page=103).
 - Base geográfica de Tomislav Bacinger e dados oficiais do autódromo. [Traçado](https://github.com/bacinger/f1-circuits/blob/master/circuits/br-1940.geojson), [Prefeitura de São Paulo](https://prefeitura.sp.gov.br/web/autodromodeinterlagos/pistaoficial).
 - Recursos CC0 da Poly Haven. [Asfalto](https://polyhaven.com/a/asphalt_track), [grama](https://polyhaven.com/a/grass_ground), [céu](https://polyhaven.com/a/kloofendal_48d_partly_cloudy_puresky).

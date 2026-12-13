@@ -56,6 +56,8 @@ The local server uses `http://127.0.0.1:5173` by default. Three.js renders the W
 
 ## References and licenses
 
+The original project code is released under the [MIT License](LICENSE). Third-party assets retain their respective licenses.
+
 - Vehicle and lighting references. [2009 Astra photos](https://planetcars.com.br/astra-advantage-2009-impressiona-com-4-mil-km-rodados/), [Chevrolet owner's manual](https://www.chevrolet.com.br/content/dam/chevrolet/south-america/brazil/portuguese/index/services/owner-manuals/05-pdf/astra/manual-astra-2009.pdf#page=103).
 - Geographic data by Tomislav Bacinger and official circuit information. [Circuit layout](https://github.com/bacinger/f1-circuits/blob/master/circuits/br-1940.geojson), [City of São Paulo](https://prefeitura.sp.gov.br/web/autodromodeinterlagos/pistaoficial).
 - CC0 assets from Poly Haven. [Asphalt](https://polyhaven.com/a/asphalt_track), [grass](https://polyhaven.com/a/grass_ground), [sky](https://polyhaven.com/a/kloofendal_48d_partly_cloudy_puresky).

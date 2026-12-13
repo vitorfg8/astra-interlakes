@@ -21,6 +21,7 @@ if (process.argv.includes('--serve')) {
   const read = name => readFile(name, 'utf8');
   const [html, css, js] = await Promise.all(['index.html', 'build/game.css', 'build/game.js'].map(read));
   const licenses = await Promise.all((await readdir('licenses')).sort().map(name => read('licenses/' + name)));
+  licenses.unshift(await read('LICENSE'));
   const standalone = html
     .replace('<link rel="stylesheet" href="./build/game.css">', () => '<style>' + css + '</style>')
     .replace('<script src="./build/game.js"></script>', () =>
